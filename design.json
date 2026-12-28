@@ -1,1 +1,935 @@
-{}
+{
+  "meta": {
+    "name": "vidLists Design System",
+    "version": "1.0.0",
+    "purpose": "Creative-direction guidelines for replicating the vidLists look. Treat this file as the source of truth for visual decisions. When a screen is unspecified, infer from principles, tokens, and the closest screen recipe.",
+    "product": "A dark, poster-first catalog for films, series, and curated lists. People browse ranked collections, keep a personal watchlist, and read editorial picks.",
+    "audienceForThisFile": "AI coding agents and designers implementing UI in this project.",
+    "howToUse": [
+      "Start with principles and canvas choice before picking components.",
+      "Use tokens exactly. Do not invent nearby greys, extra accent colors, or new radii.",
+      "Build from the component specs. Compose screens from the screen recipes.",
+      "Keep chrome quiet so poster art and titles carry the page.",
+      "If a requested UI is not listed, match the nearest component and keep the same density, type, and color roles."
+    ],
+    "references": [
+      {
+        "id": "ranked-list-mobile",
+        "source": "Letterboxd-style ranked list",
+        "contributes": "Cinema blue-black canvas, 4-up poster grid, rank badges, pill tags, slate tab bar, dense catalog browsing"
+      },
+      {
+        "id": "my-list-mobile",
+        "source": "Paramount+ My List",
+        "contributes": "Neutral black library canvas, 3-up poster grid, labeled bottom tabs, edit mode with circular selection marks, muted destructive actions"
+      },
+      {
+        "id": "editorial-list-mobile",
+        "source": "DICE curated picks",
+        "contributes": "True-black editorial canvas, oversized headline, short dek, byline, white SAVE pill, media rows with square art and bookmark"
+      },
+      {
+        "id": "lists-desktop",
+        "source": "Letterboxd desktop lists",
+        "contributes": "Light utility sidebar beside a dark catalog, horizontal poster shelves, titles under posters"
+      },
+      {
+        "id": "watchlist-desktop",
+        "source": "Disney+ Watchlist",
+        "contributes": "Quiet charcoal canvas, centered page title, single poster row, generous empty space"
+      },
+      {
+        "id": "library-desktop",
+        "source": "Paramount+ My List desktop",
+        "contributes": "Sectioned library, Continue Watching landscape tiles with progress, My List poster row, branded placeholder tiles"
+      }
+    ]
+  },
+
+  "creativeDirection": {
+    "oneLine": "A screening room with the lights down: dark canvases, poster art as the only real color, and type that stays small until a list needs a voice.",
+    "atmosphere": "Cinematic, catalog-like, and slightly editorial. The product should feel like flipping through a well-kept film index, a streaming library, and a night-out picks list in one dark room.",
+    "visualThesis": "Artwork is the interface. Chrome recedes. Rank, save state, and list identity appear as small, precise marks on top of posters or beside titles.",
+    "moodWords": ["cinematic", "dense", "quiet", "collectible", "nocturnal", "precise"],
+    "whatItIsNot": [
+      "A bright consumer dashboard",
+      "A neon nightlife app with decorative glow",
+      "A card-heavy SaaS layout with drop shadows",
+      "A clone of any single reference app, including its logo, wordmark, or brand marks"
+    ],
+    "synthesis": {
+      "defaultLists": "Use the cinema canvas, tight 2:3 poster grids, rank badges, and pill tags.",
+      "personalLibrary": "Use the library canvas, labeled tabs, and edit-mode selection.",
+      "editorialCollections": "Use the editorial canvas, large headlines, and media rows.",
+      "desktop": "Keep the dark catalog. Add a light utility sidebar only for browse/index pages. Use poster shelves and sectioned library rows."
+    }
+  },
+
+  "principles": [
+    {
+      "id": "artwork-first",
+      "rule": "Lead every browse surface with posters or event art. Text supports the image.",
+      "do": "Show 2:3 posters in grids and shelves. Use square art only in editorial media rows.",
+      "avoid": "Replacing posters with generic cards, icons, or title-only lists on catalog screens."
+    },
+    {
+      "id": "dark-room",
+      "rule": "The product is dark-only. Backgrounds stay near-black so artwork can glow.",
+      "do": "Pick one canvas per screen family and keep every grey related to that canvas.",
+      "avoid": "Light page backgrounds, except the desktop utility sidebar."
+    },
+    {
+      "id": "quiet-chrome",
+      "rule": "Navigation, filters, and actions stay small, muted, and secondary to content.",
+      "do": "Use hairline icons, muted labels, and one high-contrast action when needed.",
+      "avoid": "Large colored headers, heavy toolbars, and decorative gradients on chrome."
+    },
+    {
+      "id": "one-accent-job",
+      "rule": "Bright color means state or a single primary action. It is never decoration.",
+      "do": "Reserve blue for watchlist, green for watched, orange for liked, white pills for SAVE.",
+      "avoid": "Using accent colors on generic links, section titles, or empty decoration."
+    },
+    {
+      "id": "density-with-air",
+      "rule": "Catalog grids are tight. Editorial pages get more air and larger type.",
+      "do": "Use 4-8px poster gutters on grids. Give editorial headers generous top space.",
+      "avoid": "One spacing rhythm for every screen. Library and editorial pages breathe more than ranked grids."
+    },
+    {
+      "id": "rank-is-visible",
+      "rule": "Ordered lists show order on the artwork itself.",
+      "do": "Place a circular rank badge on the lower center or lower edge of each ranked poster.",
+      "avoid": "Hiding rank in a caption that competes with the poster."
+    },
+    {
+      "id": "flat-depth",
+      "rule": "Depth comes from tone steps and inset outlines, not drop shadows.",
+      "do": "Use canvas, surface, and raised surface. Add a faint inner poster outline.",
+      "avoid": "Floating cards, heavy shadows, glassmorphism, and neumorphism."
+    },
+    {
+      "id": "small-corners",
+      "rule": "Posters and catalog tiles use small radii. Pills are reserved for chips and compact actions.",
+      "do": "Posters 4px. Library tiles 6-8px. Chips and SAVE fully rounded.",
+      "avoid": "16px+ rounding on posters, or mixing sharp posters with bubbly cards on the same grid."
+    },
+    {
+      "id": "type-has-roles",
+      "rule": "Sans for UI. Large sans for editorial headlines. Serif only for title-page names.",
+      "do": "Keep catalog UI at 11-15px. Let editorial titles go large and tight.",
+      "avoid": "Setting body copy in a display serif, or using tiny type for editorial headlines."
+    },
+    {
+      "id": "mobile-native-desktop-catalog",
+      "rule": "Mobile uses bottom tabs and stacked screens. Desktop uses shelves, a wider grid, and optional sidebar.",
+      "do": "Keep the same tokens across breakpoints. Change structure, not the palette.",
+      "avoid": "Shrinking a desktop dashboard onto a phone, or stretching a phone tab bar across desktop."
+    }
+  ],
+
+  "canvases": {
+    "rule": "Choose one canvas family per screen. Do not mix cinema slate chrome with true-black editorial chrome on the same view.",
+    "cinema": {
+      "useFor": ["ranked lists", "film catalogs", "search results", "list detail", "profile film grids"],
+      "background": "#14181C",
+      "character": "Cool blue-black. Every grey leans slate. This is the default vidLists canvas."
+    },
+    "library": {
+      "useFor": ["My List", "watchlist management", "continue watching", "account library"],
+      "background": "#121212",
+      "character": "Neutral streaming black. Slightly flatter than cinema. Used when the screen is a personal shelf."
+    },
+    "editorial": {
+      "useFor": ["curated picks", "editorial collections", "event-like list stories"],
+      "background": "#000000",
+      "character": "True black. Maximum contrast for large type and square artwork."
+    },
+    "watchlistQuiet": {
+      "useFor": ["sparse watchlist shelves on desktop"],
+      "background": "#141215",
+      "character": "Soft charcoal with a faint purple-black cast. Lots of empty space under a short poster row."
+    },
+    "sidebarLight": {
+      "useFor": ["desktop browse sidebar only"],
+      "background": "#F2F3F5",
+      "character": "Cool light grey utility column. Never use as a page canvas."
+    }
+  },
+
+  "color": {
+    "mode": "dark-only",
+    "cinema": {
+      "background": "#14181C",
+      "backgroundDeep": "#101418",
+      "surface": "#2C3440",
+      "surfaceRaised": "#384250",
+      "chip": "#2A333C",
+      "border": "#445566",
+      "tabBar": "#435466",
+      "textPrimary": "#FFFFFF",
+      "textSecondary": "#99AABB",
+      "textMuted": "#8A9AA4",
+      "textDim": "#667788",
+      "textPale": "#DDEEFF",
+      "icon": "#99AABB",
+      "iconActive": "#FFFFFF"
+    },
+    "library": {
+      "background": "#121212",
+      "surface": "#191919",
+      "surfaceRaised": "#242424",
+      "border": "#2C2C2C",
+      "tabBar": "#191919",
+      "textPrimary": "#FFFFFF",
+      "textSecondary": "#A0A0A0",
+      "textMuted": "#8A8A8A",
+      "textDim": "#6D6D6D",
+      "icon": "#8A8A8A",
+      "iconActive": "#FFFFFF",
+      "actionMuted": "#6E6E6E"
+    },
+    "editorial": {
+      "background": "#000000",
+      "surface": "#111111",
+      "border": "#2A2A2A",
+      "textPrimary": "#F9F9F9",
+      "textSecondary": "#A7A7A7",
+      "textMuted": "#777777",
+      "textDim": "#5A5A5A",
+      "icon": "#C8C8C8",
+      "saveFill": "#FFFFFF",
+      "saveText": "#000000"
+    },
+    "watchlistQuiet": {
+      "background": "#141215",
+      "textPrimary": "#F9F9F9",
+      "textSecondary": "#B7B8BD"
+    },
+    "sidebarLight": {
+      "background": "#F2F3F5",
+      "textPrimary": "#1C1C1E",
+      "textSecondary": "#6B7280",
+      "textMuted": "#8E8E93",
+      "divider": "#E1E2E4",
+      "active": "#111111"
+    },
+    "state": {
+      "watched": "#00E054",
+      "watchlist": "#40BCF4",
+      "liked": "#FF8000",
+      "rating": "#00C030",
+      "progress": "#FFFFFF",
+      "progressTrack": "rgba(255,255,255,0.28)",
+      "destructive": "#E04848",
+      "live": "#E23B3B",
+      "newBadge": "#1F6BFF",
+      "focus": "#40BCF4"
+    },
+    "placeholder": {
+      "poster": "#2C3440",
+      "libraryPurple": "#6D4AD6",
+      "libraryBlue": "#3D7FE0",
+      "missingArtText": "#99AABB"
+    },
+    "overlay": {
+      "posterScrim": "rgba(20,24,28,0.55)",
+      "editScrim": "rgba(0,0,0,0.35)",
+      "modalScrim": "rgba(8,10,12,0.78)",
+      "selectionRing": "rgba(255,255,255,0.85)",
+      "posterOutline": "rgba(221,238,255,0.22)"
+    },
+    "usage": [
+      "Primary text is white or near-white. Secondary text is muted and never brighter than titles.",
+      "On cinema screens, greys must lean blue. Neutral #888 on #14181C looks wrong.",
+      "On library and editorial screens, greys stay neutral.",
+      "White SAVE pills with black labels are the editorial primary action.",
+      "State colors appear as small icons, dots, badges, or active tab marks.",
+      "Placeholder tiles may use flat purple or blue only when artwork is missing in My List."
+    ]
+  },
+
+  "typography": {
+    "families": {
+      "sans": {
+        "stack": "\"Inter\", \"SF Pro Text\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif",
+        "use": "All UI, metadata, buttons, tabs, chips, list rows, body copy"
+      },
+      "display": {
+        "stack": "\"Inter Tight\", \"Inter\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "use": "Editorial headlines, large screen titles, My List page titles"
+      },
+      "serif": {
+        "stack": "\"Source Serif 4\", \"Iowan Old Style\", Georgia, serif",
+        "use": "Film or series titles on detail pages only"
+      }
+    },
+    "scale": {
+      "editorialHero": { "family": "display", "size": 34, "weight": 700, "lineHeight": 1.12, "tracking": -0.02, "case": "sentence" },
+      "pageTitle": { "family": "display", "size": 28, "weight": 700, "lineHeight": 1.15, "tracking": -0.015, "case": "title" },
+      "navTitle": { "family": "sans", "size": 17, "weight": 600, "lineHeight": 1.2, "tracking": 0, "case": "title" },
+      "sectionTitle": { "family": "sans", "size": 20, "weight": 600, "lineHeight": 1.25, "tracking": 0, "case": "title" },
+      "detailTitle": { "family": "serif", "size": 32, "weight": 600, "lineHeight": 1.15, "tracking": 0, "case": "title" },
+      "rowTitle": { "family": "sans", "size": 15, "weight": 600, "lineHeight": 1.3, "tracking": 0, "case": "sentence" },
+      "body": { "family": "sans", "size": 15, "weight": 400, "lineHeight": 1.45, "tracking": 0, "case": "sentence" },
+      "dek": { "family": "sans", "size": 15, "weight": 400, "lineHeight": 1.4, "tracking": 0, "case": "sentence" },
+      "ui": { "family": "sans", "size": 13, "weight": 400, "lineHeight": 1.35, "tracking": 0, "case": "sentence" },
+      "meta": { "family": "sans", "size": 12, "weight": 400, "lineHeight": 1.3, "tracking": 0.01, "case": "sentence" },
+      "chip": { "family": "sans", "size": 12, "weight": 500, "lineHeight": 1, "tracking": 0.01, "case": "lowercase" },
+      "tabLabel": { "family": "sans", "size": 10, "weight": 600, "lineHeight": 1, "tracking": 0.06, "case": "uppercase" },
+      "badge": { "family": "sans", "size": 9, "weight": 700, "lineHeight": 1, "tracking": 0.08, "case": "uppercase" },
+      "rank": { "family": "sans", "size": 11, "weight": 600, "lineHeight": 1, "tracking": 0, "case": "none" },
+      "button": { "family": "sans", "size": 12, "weight": 700, "lineHeight": 1, "tracking": 0.08, "case": "uppercase" }
+    },
+    "rules": [
+      "Editorial headlines are large, bold, white, and tightly tracked. They may wrap to two or three lines.",
+      "Catalog nav titles are centered, medium-small, and quiet.",
+      "Metadata sits under titles in muted grey. Date, venue, year, and runtime never compete with the title.",
+      "Chips on cinema lists are lowercase or short labels, never shouting uppercase.",
+      "Tab labels on library screens are uppercase and tiny.",
+      "Do not use the serif for navigation, buttons, or paragraphs.",
+      "Truncate long row titles with an ellipsis. Keep one line on media rows and two lines max on poster captions."
+    ]
+  },
+
+  "spacing": {
+    "scale": [2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64],
+    "screenPadding": {
+      "mobile": 16,
+      "mobileCatalog": 8,
+      "desktop": 24,
+      "desktopWide": 40
+    },
+    "posterGutter": {
+      "rankedGrid": 6,
+      "libraryGrid": 10,
+      "shelf": 12,
+      "desktopShelf": 16
+    },
+    "sectionGap": {
+      "catalog": 20,
+      "library": 28,
+      "editorial": 24
+    },
+    "rowGap": {
+      "mediaRow": 16,
+      "settings": 0
+    },
+    "touchTarget": 44,
+    "rules": [
+      "Ranked poster grids sit close to the screen edges with 8px outer padding.",
+      "Library and editorial screens use 16px side padding.",
+      "Keep related title and metadata 2-4px apart. Keep unrelated blocks 16-24px apart.",
+      "Bottom tab bars need safe-area padding below the icons.",
+      "Do not add large empty margins around catalog posters. Density is part of the look."
+    ]
+  },
+
+  "layout": {
+    "structure": {
+      "mobile": "Status-safe top bar, optional filter chips, scrolling content, persistent bottom tabs.",
+      "desktopBrowse": "Optional light left sidebar, dark main catalog, horizontal shelves or multi-column grids.",
+      "desktopLibrary": "Dark full-bleed canvas, left-aligned or centered page title, section rows.",
+      "detail": "Backdrop or poster header, title, metadata, actions, then related shelves."
+    },
+    "grids": {
+      "rankedMobile": { "columns": 4, "aspect": "2:3", "captions": false },
+      "libraryMobile": { "columns": 3, "aspect": "2:3", "captions": "optional service mark under poster" },
+      "searchMobile": { "columns": 3, "aspect": "2:3", "captions": true },
+      "desktopShelf": { "columns": "horizontal scroll", "posterWidth": 120, "aspect": "2:3", "captions": true },
+      "desktopGrid": { "columns": "5-7", "aspect": "2:3", "captions": true },
+      "continueWatching": { "aspect": "16:9", "columns": "horizontal scroll" }
+    },
+    "breakpoints": {
+      "mobile": "0-767",
+      "tablet": "768-1023",
+      "desktop": "1024+"
+    },
+    "contentWidth": {
+      "catalog": "full bleed with padding",
+      "editorial": 640,
+      "detailCopy": 640,
+      "desktopMax": 1280
+    },
+    "navigation": {
+      "mobilePrimary": "Bottom tab bar with 5 destinations",
+      "mobileSecondary": "Top bar with back, centered title, and one or two trailing actions",
+      "desktopPrimary": "Top text nav or left sidebar, never a phone tab bar",
+      "editMode": "Replace trailing actions with Cancel and a muted destructive action"
+    }
+  },
+
+  "shape": {
+    "poster": 4,
+    "libraryTile": 6,
+    "landscapeTile": 8,
+    "chip": 999,
+    "buttonPill": 999,
+    "buttonCompact": 4,
+    "input": 8,
+    "avatar": 999,
+    "badge": 3,
+    "sheet": 16,
+    "rankBadge": 999,
+    "selectionMark": 999
+  },
+
+  "elevation": {
+    "style": "flat",
+    "posterOutline": "inset 0 0 0 1px rgba(221,238,255,0.22)",
+    "menuShadow": "0 8px 24px rgba(0,0,0,0.45)",
+    "tabBarHairline": "1px solid rgba(255,255,255,0.06)",
+    "rules": [
+      "Posters may have a faint inner outline so dark art does not dissolve into the canvas.",
+      "Menus and sheets may cast a soft shadow. Catalog tiles do not.",
+      "No glow, no colored drop shadows, no frosted glass except a subtle tab-bar blur if needed for contrast."
+    ]
+  },
+
+  "motion": {
+    "duration": { "instant": 80, "fast": 140, "base": 200, "sheet": 280 },
+    "easing": "ease-out",
+    "rules": [
+      "Hover and press change opacity or tone. They do not bounce.",
+      "Poster press scales to 0.98 at most.",
+      "Sheets slide up. Menus fade and rise 4px.",
+      "Selection marks appear immediately.",
+      "No looping decorative animation on catalog screens."
+    ]
+  },
+
+  "iconography": {
+    "style": "Simple filled or medium-stroke glyphs, 20-24px in bars, 16-18px in rows.",
+    "color": "Muted at rest, white when active. State icons take state colors only when the state is on.",
+    "set": [
+      "back chevron",
+      "overflow ellipsis",
+      "filter sliders",
+      "search",
+      "home",
+      "plus",
+      "bookmark outline and filled",
+      "checkmark",
+      "close",
+      "play",
+      "profile",
+      "live tv",
+      "eye watched",
+      "heart liked",
+      "clock or plus watchlist"
+    ],
+    "rules": [
+      "Icons stay geometric and quiet.",
+      "Do not mix emoji with system icons.",
+      "Tab icons sit above tiny labels on library screens and may stand alone on cinema screens."
+    ]
+  },
+
+  "imagery": {
+    "poster": {
+      "aspect": "2:3",
+      "fit": "cover",
+      "radius": 4,
+      "missing": "Solid poster placeholder with the title in small muted text, centered"
+    },
+    "landscape": {
+      "aspect": "16:9",
+      "fit": "cover",
+      "radius": 8,
+      "use": "Continue Watching, featured stills"
+    },
+    "square": {
+      "aspect": "1:1",
+      "fit": "cover",
+      "radius": 6,
+      "use": "Editorial media rows"
+    },
+    "avatar": {
+      "shape": "circle",
+      "sizes": [20, 24, 32, 40, 72]
+    },
+    "backdrop": {
+      "use": "Title detail only",
+      "treatment": "Full-bleed still fading into the canvas at the bottom and sides"
+    },
+    "rules": [
+      "Never crop a poster to a square on catalog grids.",
+      "Never stretch artwork.",
+      "Let poster color be the palette. Do not recolor artwork.",
+      "Service or network marks sit small under library posters, never over the art unless they are part of the official poster."
+    ]
+  },
+
+  "components": {
+    "AppShell": {
+      "role": "Root frame for every screen",
+      "style": "Full-viewport canvas color, no outer card, no page border",
+      "mobile": "Column with top bar, content, bottom tabs",
+      "desktop": "Row or column with optional sidebar and main catalog"
+    },
+    "StatusSafeArea": {
+      "role": "Respect device notches and home indicator",
+      "style": "Canvas color continues into safe areas. No contrasting status-bar strip."
+    },
+    "TopBar": {
+      "role": "Screen-level navigation",
+      "height": 44,
+      "layout": "Leading back or spacer, centered title, trailing actions",
+      "title": "navTitle, white, centered",
+      "background": "Same as canvas, or a barely raised tone",
+      "cinema": "Back label may appear beside the chevron, as in Lists. Trailing overflow and filter icons.",
+      "library": "Edit mode uses Cancel on the left, title in the center, Remove on the right in muted grey.",
+      "editorial": "Circular back button with a dark translucent fill, no centered title"
+    },
+    "BackButton": {
+      "cinema": "Chevron plus optional parent label in muted text",
+      "editorial": "28-32px circle, dark fill, white chevron",
+      "hitArea": 44
+    },
+    "IconButton": {
+      "size": 44,
+      "icon": 20,
+      "color": "muted at rest, white on press",
+      "background": "transparent, except editorial circular buttons"
+    },
+    "OverflowMenu": {
+      "trigger": "Horizontal ellipsis",
+      "panel": "Raised surface, 8px radius, 13px rows, hairline dividers",
+      "items": "Sentence case, white or pale text, destructive items in destructive red"
+    },
+    "FilterButton": {
+      "icon": "Sliders",
+      "placement": "Trailing top bar on list screens"
+    },
+    "BottomTabBar": {
+      "role": "Primary mobile navigation",
+      "height": 56,
+      "items": 5,
+      "cinema": {
+        "background": "#435466",
+        "style": "Icon-only slate bar. Active icon is brighter. One center action may be a distinct plus or accent glyph."
+      },
+      "library": {
+        "background": "#191919",
+        "style": "Icon plus uppercase label. Inactive grey, active white. Profile may use a circular avatar."
+      },
+      "rules": [
+        "Always pin to the bottom with safe-area inset.",
+        "Do not hide the tab bar on primary destinations.",
+        "Hide or replace it only in immersive detail or full-screen edit if the top bar already provides exit."
+      ]
+    },
+    "Sidebar": {
+      "role": "Desktop browse index",
+      "width": 220,
+      "background": "#F2F3F5",
+      "text": "Dark primary, grey secondary",
+      "items": "Compact 13px rows, generous vertical rhythm, section labels in small caps or muted grey",
+      "rule": "The sidebar is the only light surface. The catalog beside it stays dark."
+    },
+    "DesktopTopNav": {
+      "role": "Desktop primary navigation when no sidebar is used",
+      "style": "Dark bar, small muted links, white active link, search field, avatar",
+      "height": 56
+    },
+    "SearchField": {
+      "height": 36,
+      "radius": 8,
+      "background": "surface",
+      "placeholder": "textDim",
+      "text": "textPrimary",
+      "icon": "leading search glyph, muted",
+      "focus": "Slightly raised surface and a 1px focus ring in watchlist blue"
+    },
+    "Chip": {
+      "role": "List tags and lightweight filters",
+      "height": 26,
+      "paddingX": 10,
+      "radius": 999,
+      "background": "#2A333C",
+      "text": "chip, #C5D0D8",
+      "active": "Raised slate fill, white text",
+      "examples": ["imdb", "top 250", "watchlist"],
+      "layout": "Horizontal row under the top bar, 8px gaps, may scroll"
+    },
+    "SegmentedFilter": {
+      "role": "Watchlist or library category switcher",
+      "style": "Text tabs, active white with a short underline or brighter label, inactive muted",
+      "gap": 16
+    },
+    "Poster": {
+      "role": "Atomic artwork tile",
+      "aspect": "2:3",
+      "radius": 4,
+      "outline": "faint inner light line",
+      "background": "placeholder poster",
+      "press": "opacity 0.86 or scale 0.98"
+    },
+    "PosterCard": {
+      "role": "Poster plus optional caption",
+      "caption": "Title in 12-13px white, one or two lines. Year or meta in 11-12px muted.",
+      "rankedLists": "No caption. Rank badge only.",
+      "shelves": "Caption under the poster, left aligned"
+    },
+    "RankBadge": {
+      "role": "Show list order on a poster",
+      "shape": "Circle",
+      "size": 22,
+      "fill": "rgba(20,24,28,0.72) or slate",
+      "text": "rank, white",
+      "placement": "Lower center, slightly overlapping the poster bottom",
+      "rule": "Ranks are 1-based and always visible on ranked lists"
+    },
+    "PosterGrid": {
+      "role": "Primary catalog collection",
+      "rankedMobile": "4 columns, 6px gutters, 8px screen padding, rank badges",
+      "libraryMobile": "3 columns, 10px gutters, 16px screen padding",
+      "desktop": "5-7 columns or wrapping shelves",
+      "scroll": "Vertical. The grid is the page."
+    },
+    "PosterShelf": {
+      "role": "Horizontal row of posters under a section title",
+      "header": "Section title left, optional More or count right",
+      "scroll": "Horizontal, peek the next poster",
+      "captions": true
+    },
+    "ContinueWatchingCard": {
+      "role": "Resume tile",
+      "aspect": "16:9",
+      "radius": 8,
+      "progress": "Thin white bar along the bottom edge over a translucent track",
+      "caption": "Title under or over the lower third, muted meta optional",
+      "overlay": "Optional small play glyph, never a giant button"
+    },
+    "PlaceholderTile": {
+      "role": "Empty or branded library slot",
+      "style": "Same size as a poster, flat purple or blue fill, short white label centered",
+      "use": "Missing art or add-to-list affordance in My List"
+    },
+    "MediaRow": {
+      "role": "Editorial list item",
+      "layout": "Square art left, text stack center, bookmark right",
+      "art": "56-64px square, 6px radius",
+      "title": "rowTitle, white, one line, ellipsis",
+      "meta": "Two muted lines: date/time, then venue or source",
+      "action": "Outline bookmark, 20px, muted white",
+      "divider": "None, or a very faint hairline. Spacing separates rows.",
+      "paddingY": 12
+    },
+    "EditorialHeader": {
+      "role": "Opening of a curated collection",
+      "paddingTop": 24,
+      "title": "editorialHero, white, left aligned",
+      "dek": "body or dek, muted grey, 2-4 lines",
+      "byline": "Small avatar, List by Name, optional source mark",
+      "action": "SAVE pill aligned to the byline row, trailing",
+      "rule": "This header is the one place type becomes the hero."
+    },
+    "SectionHeader": {
+      "role": "Label a shelf or library block",
+      "cinema": "Small uppercase muted label, optional 1px slate rule underneath",
+      "library": "20px semibold white title, left aligned",
+      "watchlist": "Centered page title, quiet, with empty space below"
+    },
+    "ListHeader": {
+      "role": "Identity of a user list",
+      "contents": "Title, optional description, owner byline, item count, tags",
+      "style": "Compact on catalog lists, editorial when the list is a curated story"
+    },
+    "Avatar": {
+      "shape": "circle",
+      "outline": "faint inner light line",
+      "fallback": "Slate fill with a simple person glyph"
+    },
+    "Byline": {
+      "layout": "Avatar, then List by Name or owner name",
+      "type": "meta, muted, name may be slightly brighter"
+    },
+    "Badge": {
+      "role": "Small status flag on artwork",
+      "newSeries": "Blue rectangle, white uppercase 9px label, top-left of poster",
+      "live": "Red pill, white uppercase label",
+      "count": "Plain muted text, no pill, unless it sits on artwork"
+    },
+    "ServiceMark": {
+      "role": "Network or source under a library poster",
+      "style": "Tiny wordmark or monogram, centered, muted or brand-colored, 10-12px tall"
+    },
+    "Button": {
+      "primaryPill": {
+        "use": "SAVE and other editorial confirms",
+        "height": 32,
+        "paddingX": 14,
+        "radius": 999,
+        "fill": "#FFFFFF",
+        "text": "button, black"
+      },
+      "primarySolid": {
+        "use": "Rare catalog confirms such as Create list",
+        "height": 36,
+        "radius": 4,
+        "fill": "#00AC1C",
+        "text": "white, 12px, semibold"
+      },
+      "secondary": {
+        "height": 36,
+        "radius": 4,
+        "fill": "#445566",
+        "text": "#DDEEFF"
+      },
+      "ghost": {
+        "fill": "transparent",
+        "border": "1px #445566",
+        "text": "#99AABB"
+      },
+      "text": {
+        "use": "Cancel, Remove, More",
+        "style": "No fill. Cancel is muted. Remove stays muted until items are selected, then becomes white or destructive."
+      },
+      "destructive": {
+        "text": "#E04848",
+        "fill": "transparent or dark"
+      },
+      "rules": [
+        "One primary action per view.",
+        "Editorial SAVE is a white pill. Do not restyle it as a green catalog button.",
+        "Disabled actions drop to 40% opacity."
+      ]
+    },
+    "SaveButton": {
+      "see": "Button.primaryPill",
+      "label": "SAVE"
+    },
+    "BookmarkButton": {
+      "style": "Outline bookmark at rest, filled when saved",
+      "color": "muted white, white when saved",
+      "hitArea": 44
+    },
+    "SelectionMark": {
+      "role": "Edit-mode poster selection",
+      "shape": "Circle, about 22px",
+      "unselected": "Translucent dark fill, light ring, empty center",
+      "selected": "Filled light or white circle with a dark check",
+      "placement": "Upper-right of the poster, inset 6px",
+      "scrim": "Optional light darkening of unselected posters"
+    },
+    "EditModeBar": {
+      "leading": "Cancel",
+      "title": "My List or List name",
+      "trailing": "Remove, muted until a selection exists",
+      "rule": "Entering edit mode swaps browsing chrome for selection chrome. Posters stay in place."
+    },
+    "ProgressBar": {
+      "height": 3,
+      "track": "rgba(255,255,255,0.28)",
+      "fill": "#FFFFFF",
+      "placement": "Bottom edge of Continue Watching art"
+    },
+    "Divider": {
+      "cinema": "1px #2C3440 or #445566",
+      "library": "1px #2C2C2C",
+      "sidebar": "1px #E1E2E4",
+      "rule": "Use sparingly. Spacing usually separates catalog content."
+    },
+    "Metadata": {
+      "style": "12px muted sans",
+      "order": "Primary fact, then secondary fact. Use middots sparingly.",
+      "examples": ["2024", "Fri, 18 Sep", "Saint Vitus", "List by DICE"]
+    },
+    "EmptyState": {
+      "style": "Short muted sentence, optional one action. No illustration overload.",
+      "copy": "No titles yet. Add films to start this list.",
+      "placement": "Centered in the content area, still on the dark canvas"
+    },
+    "Skeleton": {
+      "style": "Poster-shaped blocks in surface color, no shimmer rainbow",
+      "motion": "Very slow opacity pulse, or none"
+    },
+    "Sheet": {
+      "role": "Mobile secondary tasks: filters, add to list, share",
+      "style": "Raised dark surface, 16px top radius, grabber optional, canvas scrim behind",
+      "title": "navTitle",
+      "actions": "Full-width rows, 44px min height"
+    },
+    "Modal": {
+      "role": "Desktop confirms and short forms",
+      "width": 480,
+      "radius": 8,
+      "background": "surface",
+      "scrim": "modalScrim",
+      "footer": "Ghost cancel, primary confirm, right aligned"
+    },
+    "Toast": {
+      "style": "Small dark pill or bar, white 13px text, near the bottom above tabs",
+      "duration": "short",
+      "rule": "Confirm saves and removals quietly."
+    },
+    "TextInput": {
+      "height": 40,
+      "radius": 8,
+      "background": "surface",
+      "text": "textPrimary",
+      "placeholder": "textDim",
+      "focus": "1px watchlist blue ring"
+    },
+    "TextArea": {
+      "minHeight": 96,
+      "style": "Same as TextInput, 15px body text"
+    },
+    "Dropdown": {
+      "style": "Surface panel, 13px rows, hairline dividers, selected row slightly raised"
+    },
+    "Tabs": {
+      "style": "Text tabs, active white, inactive muted. Optional 2px underline in watched green or white.",
+      "rule": "Use for Profile, Films, Lists, Watchlist. Do not use chunky pill tab bars on cinema pages."
+    },
+    "ProfileHeader": {
+      "layout": "Avatar, name, short bio, counts",
+      "counts": "Films, Lists, Following as plain numbers with muted labels",
+      "below": "Tabs, then poster grid"
+    },
+    "Rating": {
+      "style": "Five solid stars, half-star steps",
+      "color": "#00C030",
+      "empty": "#445566",
+      "rule": "Show stars, not a numeric score, on review and diary surfaces"
+    },
+    "StateActions": {
+      "role": "Watched, liked, watchlist toggles",
+      "off": "Muted icon and label",
+      "on": {
+        "watched": "#00E054",
+        "liked": "#FF8000",
+        "watchlist": "#40BCF4"
+      },
+      "placement": "Detail pages and poster hover/press overlays"
+    },
+    "Tooltip": {
+      "style": "Small dark label, 12px white text, 4px radius",
+      "use": "Desktop icon clarification only"
+    },
+    "Scrim": {
+      "style": "Full-screen dark overlay behind sheets and modals",
+      "dismiss": "Tap outside to close, unless the task is destructive"
+    },
+    "HeroBackdrop": {
+      "role": "Title detail atmosphere",
+      "style": "Wide still, darkened, fading into the canvas. Title and poster sit on top.",
+      "rule": "Do not put marketing slogans on the backdrop."
+    },
+    "AddTile": {
+      "role": "Add a title to a list",
+      "style": "Poster-sized surface with a centered plus, muted label optional"
+    }
+  },
+
+  "screenRecipes": {
+    "rankedListMobile": {
+      "canvas": "cinema",
+      "chrome": "TopBar with back, title List, overflow, filter. Chip row. BottomTabBar cinema.",
+      "content": "PosterGrid rankedMobile with RankBadge on every poster.",
+      "notes": "This is the signature vidLists screen. Keep it dense and poster-led."
+    },
+    "myListMobile": {
+      "canvas": "library",
+      "chrome": "TopBar title My List. BottomTabBar library with MY LIST active.",
+      "content": "PosterGrid libraryMobile. Optional service marks under posters.",
+      "edit": "TopBar becomes Cancel / My List / Remove. Each poster gets a SelectionMark."
+    },
+    "editorialCollectionMobile": {
+      "canvas": "editorial",
+      "chrome": "Circular back button. No tab bar required if this is a pushed story screen.",
+      "content": "EditorialHeader, then a vertical stack of MediaRow items.",
+      "notes": "Large type, square art, bookmark actions, true black."
+    },
+    "listsDesktop": {
+      "canvas": "cinema",
+      "chrome": "Light Sidebar plus dark catalog.",
+      "content": "PosterShelf rows with captions. Section headers above each shelf."
+    },
+    "watchlistDesktop": {
+      "canvas": "watchlistQuiet",
+      "chrome": "Minimal top nav.",
+      "content": "Centered Watchlist title, one PosterShelf, large empty field below."
+    },
+    "libraryDesktop": {
+      "canvas": "library",
+      "chrome": "DesktopTopNav.",
+      "content": "Page title My List. Continue Watching shelf of landscape cards. My List poster shelf with PlaceholderTiles when art is missing."
+    },
+    "titleDetail": {
+      "canvas": "cinema",
+      "content": "HeroBackdrop, poster, serif title, muted meta, StateActions, synopsis, related PosterShelf."
+    },
+    "search": {
+      "canvas": "cinema",
+      "content": "SearchField, optional chips, PosterGrid with captions."
+    },
+    "profile": {
+      "canvas": "cinema",
+      "content": "ProfileHeader, Tabs, PosterGrid or list shelves."
+    }
+  },
+
+  "voice": {
+    "tone": "Short, literate, and calm. A film-list product, not a hype trailer.",
+    "casing": "Sentence case for almost everything. Uppercase only for tiny tab labels, badges, and SAVE.",
+    "labels": {
+      "list": "List",
+      "myList": "My List",
+      "watchlist": "Watchlist",
+      "save": "SAVE",
+      "remove": "Remove",
+      "cancel": "Cancel",
+      "emptyList": "No titles yet."
+    },
+    "rules": [
+      "Prefer List, Film, Series, Watchlist.",
+      "Keep empty states to one sentence.",
+      "Do not use emoji in UI copy."
+    ]
+  },
+
+  "accessibility": {
+    "contrast": "White titles on every canvas. Muted text is for metadata only, never for primary actions.",
+    "hitTargets": "44px minimum for icons, tabs, bookmarks, and selection marks.",
+    "focus": "Visible 2px watchlist-blue ring on keyboard focus.",
+    "motion": "Honor reduced motion by removing scale and slide transitions.",
+    "images": "Every poster has an accessible name from the title.",
+    "rank": "Rank badges are also announced as position in list."
+  },
+
+  "implementationNotes": {
+    "cssVariables": "Map tokens to CSS custom properties before building components.",
+    "tailwind": "If using Tailwind, extend the theme from these tokens. Do not use default gray-900 as a substitute for cinema background.",
+    "fonts": "Load Inter and Inter Tight. Load Source Serif 4 only if detail pages are in scope.",
+    "doNotCopy": [
+      "Third-party logos, wordmarks, app icons, or trademarked badge art from the reference screenshots",
+      "Letterboxd, Paramount+, Disney+, or DICE brand names in the product UI"
+    ]
+  },
+
+  "dos": [
+    "Use the cinema canvas and 4-up ranked poster grid for list browsing.",
+    "Put rank on the poster.",
+    "Keep chips small, pill-shaped, and slate.",
+    "Use a white SAVE pill on editorial collection pages.",
+    "Use square art only in editorial media rows.",
+    "Keep desktop catalogs dark even when a light sidebar is present.",
+    "Show Continue Watching as 16:9 tiles with a thin progress bar.",
+    "Let empty space exist on sparse watchlists."
+  ],
+
+  "donts": [
+    "Do not use a light theme for catalog pages.",
+    "Do not add drop shadows to poster grids.",
+    "Do not round posters into squircles.",
+    "Do not introduce extra accent colors for decoration.",
+    "Do not set catalog screens in large marketing type.",
+    "Do not hide artwork behind heavy cards or borders.",
+    "Do not mix cinema slate tabs with editorial true-black chrome on one screen.",
+    "Do not clone reference-app branding."
+  ],
+
+  "agentPrompt": "Build vidLists UI from design.json. Default to a dark cinematic catalog: cinema background #14181C, slate surfaces, white titles, muted blue-grey metadata. Show films as 2:3 posters with 4px corners, faint inner outlines, and tight gutters. Ranked lists use a 4-column mobile grid and circular rank badges. My List uses neutral #121212, a 3-column grid, labeled bottom tabs, and circular selection marks in edit mode. Editorial collections use true black, a large bold headline, muted dek, byline, white SAVE pill, and media rows with square art plus a bookmark. Desktop keeps the dark catalog, may add a light #F2F3F5 sidebar, and uses poster shelves plus 16:9 Continue Watching tiles. Use Inter for UI, Inter Tight for large titles, and Source Serif 4 only for detail-page title names. Keep chrome quiet, depth flat, and bright color reserved for state or one primary action. Do not copy third-party logos or brand names."
+}
